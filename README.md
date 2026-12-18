@@ -2,6 +2,17 @@
 
 Complete implementation of **Question 1** (Docker containerization & Kubernetes deployment) and **Question 2** (Prometheus metrics, Grafana dashboarding & alerting) for the **Campus Eats Online Food Ordering System** on Minikube.
 
+| Submission Field | Details |
+|---|---|
+| **Student Name** | Vansh Verma |
+| **University Roll Number** | 2500291539012 |
+| **Branch / Section** | AIML-C |
+| **GitHub Fork Repository** | https://github.com/Vansh-Verma18/SSED-ESE-Set-B |
+| **Submission Branch** | `my-labs` (`https://github.com/Vansh-Verma18/SSED-ESE-Set-B/tree/my-labs`) |
+| **Pull Request URL** | https://github.com/atindeRR/SSED-ESE-Set-B/pull/68 |
+| **Backend Docker Image** | `vanshverma531/food-ordering-backend:1.0.0` |
+| **Frontend Docker Image** | `vanshverma531/food-ordering-frontend:1.0.0` |
+
 ---
 
 ## 1. Project Overview & Architecture
@@ -231,7 +242,23 @@ Invoke-RestMethod "http://127.0.0.1:9090/api/v1/query?query=histogram_quantile(0
 ## 8. Evidence, Screenshots & Completed Task Checklist
 
 - **Evidence logs**: [evidence/q1-kubernetes-verification.txt](evidence/q1-kubernetes-verification.txt), [evidence/q2-prometheus-verification.txt](evidence/q2-prometheus-verification.txt), [evidence/q2-grafana-alert-verification.txt](evidence/q2-grafana-alert-verification.txt)
-- **Screenshots**: `screenshots/01-frontend-demo-order.png` through `screenshots/13-actuator-prometheus-metrics.png`
+- **Screenshots (`screenshots/`)**:
+
+| # | File | Verification Coverage |
+|---|---|---|
+| 1 | `screenshots/01-frontend-demo-order.png` | Campus Eats UI, `/api/menu`, and `POST /api/orders` demo order confirmation |
+| 2 | `screenshots/02-dockerhub-backend.png` | Docker Hub repository `vanshverma531/food-ordering-backend` (`1.0.0`, `latest`) |
+| 3 | `screenshots/03-dockerhub-frontend.png` | Docker Hub repository `vanshverma531/food-ordering-frontend` (`1.0.0`, `latest`) |
+| 4 | `screenshots/04-prometheus-targets.png` | Prometheus Targets showing `food-ordering-spring` and `kube-state-metrics` as `UP` |
+| 5 | `screenshots/05-prometheus-p95-latency.png` | PromQL Query 2 Graph (`histogram_quantile(0.95, ...)`) |
+| 6 | `screenshots/06-prometheus-request-rate-graph.png` | PromQL Query 1 Graph (`sum(rate(http_server_requests_seconds_count[5m]))`) |
+| 7 | `screenshots/07-prometheus-request-rate-table.png` | PromQL Query 1 Table (`0.431` req/s) |
+| 8 | `screenshots/08-grafana-dashboard.jpg` | Grafana Dashboard **Food Ordering Application Performance** (all 4 live panels) |
+| 9 | `screenshots/09-prometheus-p95-table.png` | PromQL Query 2 Table (`0.0158` s normal latency) |
+| 10 | `screenshots/10-grafana-alert-rules-firing.png` | Grafana Alert Rules list showing `1 firing` (`10s` interval, `Provisioned`) |
+| 11 | `screenshots/11-grafana-alert-detail-firing.png` | Alert Rule **High p95 HTTP Response Latency** `Firing` detail (`2.12s`, `1.24 req/s`) |
+| 12 | `screenshots/12-prometheus-5xx-rate-table.png` | PromQL Query 3 Table (`HTTP 5xx rate = 0`) |
+| 13 | `screenshots/13-actuator-prometheus-metrics.png` | Spring Boot `/actuator/prometheus` live Micrometer metrics endpoint |
 
 ### Completed Task Checklist
 - [x] Forked starter repository, configured SSH, `origin`/`upstream`, and `my-labs` branch
