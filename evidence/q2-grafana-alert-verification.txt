@@ -1,0 +1,76 @@
+=== GRAFANA ALERT RULES EVALUATION (Captured 2026-12-18T09:22:30Z) ===
+GET http://127.0.0.1:3000/api/prometheus/grafana/api/v1/rules
+{
+  "status": "success",
+  "data": {
+    "groups": [
+      {
+        "name": "food-ordering-latency-alerts",
+        "file": "Food Ordering Alerts",
+        "interval": 10,
+        "lastEvaluation": "2026-12-18T09:22:30Z",
+        "evaluationTime": 0.608498397,
+        "totals": {
+          "firing": 1
+        },
+        "rules": [
+          {
+            "state": "firing",
+            "name": "High p95 HTTP Response Latency",
+            "query": "histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m]))) | sum(rate(http_server_requests_seconds_count[5m]))",
+            "duration": 120,
+            "activeAt": "2026-12-18T09:22:10Z",
+            "health": "ok",
+            "type": "alerting",
+            "lastEvaluation": "2026-12-18T09:22:30Z",
+            "annotations": {
+              "description": "p95 HTTP latency is above 1s (with minimum traffic > 0.05 req/s to prevent low-volume false alerts).",
+              "summary": "95th percentile HTTP response latency exceeded 1 second for 2 consecutive minutes"
+            },
+            "labels": {
+              "service": "food-ordering-backend",
+              "severity": "warning"
+            }
+          }
+        ]
+      }
+    ],
+    "totals": {
+      "firing": 1
+    }
+  }
+}
+
+=== GRAFANA ACTIVE ALERTS (Captured 2026-12-18T09:22:30Z) ===
+GET http://127.0.0.1:3000/api/alertmanager/grafana/api/v2/alerts
+[
+  {
+    "annotations": {
+      "__orgId__": "1",
+      "__value_string__": "[ var='A' labels={} value=2.12112816589 ], [ var='B' labels={} value=1.1231281198003327 ], [ var='C' labels={} value=2.12112816589 ], [ var='D' labels={} value=1.1231281198003327 ], [ var='E' labels={} value=1 ]",
+      "__values__": "{\"A\":2.12112816589,\"B\":1.1231281198003327,\"C\":2.12112816589,\"D\":1.1231281198003327,\"E\":1}",
+      "description": "p95 HTTP latency is above 1s (with minimum traffic > 0.05 req/s to prevent low-volume false alerts).",
+      "summary": "95th percentile HTTP response latency exceeded 1 second for 2 consecutive minutes"
+    },
+    "startsAt": "2026-12-18T09:22:10Z",
+    "endsAt": "2026-12-18T09:24:10Z",
+    "status": {
+      "state": "active"
+    },
+    "generatorURL": "http://localhost:3000/alerting/grafana/high-p95-latency-alert/view",
+    "labels": {
+      "__alert_rule_uid__": "high-p95-latency-alert",
+      "alertname": "High p95 HTTP Response Latency",
+      "grafana_folder": "Food Ordering Alerts",
+      "service": "food-ordering-backend",
+      "severity": "warning"
+    }
+  }
+]
+
+=== CONTROLLED LATENCY TEST SUMMARY ===
+Command: 255 slow requests to http://127.0.0.1:8081/api/menu?delayMs=1800 over 150s
+Observed Prometheus p95 latency progression: 2.013s -> 2.122s
+UI screenshots captured:
+- screenshots/10-grafana-alert-rules-firing.png (1 firing, 10s interval, Provisioned)
+- screenshots/11-grafana-alert-detail-firing.png (A=2.12222s, B=1.24625 req/s, E=1 Firing)

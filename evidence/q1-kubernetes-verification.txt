@@ -1,0 +1,40 @@
+=== KUBERNETES RESOURCES (food-ordering) ===
+NAME                            READY   STATUS    RESTARTS   AGE
+pod/backend-7c55cdc895-854dj    1/1     Running   0          36m
+pod/frontend-7dfdbfdd4b-2bh7n   1/1     Running   0          36m
+pod/mysql-78c74c58f6-d65vl      1/1     Running   0          25m
+
+NAME               TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE
+service/backend    ClusterIP   10.97.74.217     <none>        8080/TCP       36m
+service/frontend   NodePort    10.107.1.71      <none>        80:30080/TCP   36m
+service/mysql      ClusterIP   10.100.185.146   <none>        3306/TCP       36m
+
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/backend    1/1     1            1           36m
+deployment.apps/frontend   1/1     1            1           36m
+deployment.apps/mysql      1/1     1            1           36m
+
+NAME                              STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/mysql-pvc   Bound    pvc-91d8fca4-5f66-43c9-b43e-9c4345f561cd   1Gi        RWO            standard       <unset>                 36m
+
+NAME                             DATA   AGE
+configmap/food-ordering-config   5      36m
+configmap/kube-root-ca.crt       1      36m
+
+NAME                          TYPE     DATA   AGE
+secret/food-ordering-secret   Opaque   3      36m
+
+=== MYSQL CONNECTIVITY TEST ===
+mysql: [Warning] Using a password on the command line interface can be insecure.
+Database
+food
+information_schema
+performance_schema
+mysql_ok
+1
+
+=== BACKEND HEALTH & API TESTS ===
+[{"price":249,"id":1,"name":"Margherita Pizza"},{"price":129,"id":2,"name":"Veg Burger"},{"price":199,"id":3,"name":"Pasta Alfredo"}]
+{"orderId":"FOOD-1797585879218","items":[{"id":1,"name":"Margherita Pizza","price":249}],"message":"Demo order received"}
+{"status":"ok"}
+{"status":"UP","groups":["liveness","readiness"]}

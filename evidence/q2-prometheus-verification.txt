@@ -1,0 +1,149 @@
+=== MONITORING NAMESPACE RESOURCES ===
+NAME                                      READY   STATUS    RESTARTS   AGE
+pod/grafana-7458bcdc9d-t75pg              1/1     Running   0          6m12s
+pod/kube-state-metrics-57bc5db7b7-z95wj   1/1     Running   0          15m
+pod/prometheus-54c6f4467b-v6hqt           1/1     Running   0          15m
+
+NAME                         TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE
+service/grafana              NodePort    10.105.4.60      <none>        3000:30030/TCP   15m
+service/kube-state-metrics   ClusterIP   10.111.101.106   <none>        8080/TCP         15m
+service/prometheus           NodePort    10.100.84.239    <none>        9090:30090/TCP   15m
+
+NAME                                 READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/grafana              1/1     1            1           15m
+deployment.apps/kube-state-metrics   1/1     1            1           15m
+deployment.apps/prometheus           1/1     1            1           15m
+
+=== PROMETHEUS TARGETS ===
+{
+  "status": "success",
+  "data": {
+    "activeTargets": [
+      {
+        "discoveredLabels": {
+          "__address__": "backend.food-ordering.svc.cluster.local:8080",
+          "__metrics_path__": "/actuator/prometheus",
+          "__scheme__": "http",
+          "__scrape_interval__": "15s",
+          "__scrape_timeout__": "10s",
+          "application": "food-ordering-backend",
+          "job": "food-ordering-spring",
+          "namespace": "food-ordering"
+        },
+        "labels": {
+          "application": "food-ordering-backend",
+          "instance": "backend.food-ordering.svc.cluster.local:8080",
+          "job": "food-ordering-spring",
+          "namespace": "food-ordering"
+        },
+        "scrapePool": "food-ordering-spring",
+        "scrapeUrl": "http://backend.food-ordering.svc.cluster.local:8080/actuator/prometheus",
+        "globalUrl": "http://backend.food-ordering.svc.cluster.local:8080/actuator/prometheus",
+        "lastError": "",
+        "lastScrape": "2026-12-18T09:24:38.652800772Z",
+        "lastScrapeDuration": 0.004402471,
+        "health": "up",
+        "scrapeInterval": "15s",
+        "scrapeTimeout": "10s"
+      },
+      {
+        "discoveredLabels": {
+          "__address__": "kube-state-metrics.monitoring.svc.cluster.local:8080",
+          "__metrics_path__": "/metrics",
+          "__scheme__": "http",
+          "__scrape_interval__": "15s",
+          "__scrape_timeout__": "10s",
+          "job": "kube-state-metrics"
+        },
+        "labels": {
+          "instance": "kube-state-metrics.monitoring.svc.cluster.local:8080",
+          "job": "kube-state-metrics"
+        },
+        "scrapePool": "kube-state-metrics",
+        "scrapeUrl": "http://kube-state-metrics.monitoring.svc.cluster.local:8080/metrics",
+        "globalUrl": "http://kube-state-metrics.monitoring.svc.cluster.local:8080/metrics",
+        "lastError": "",
+        "lastScrape": "2026-12-18T09:24:35.93052336Z",
+        "lastScrapeDuration": 0.005919786,
+        "health": "up",
+        "scrapeInterval": "15s",
+        "scrapeTimeout": "10s"
+      }
+    ],
+    "droppedTargets": [],
+    "droppedTargetCounts": {
+      "food-ordering-spring": 0,
+      "kube-state-metrics": 0
+    }
+  }
+}
+
+=== QUERY 1: HTTP REQUEST RATE ===
+{
+  "status": "success",
+  "data": {
+    "resultType": "vector",
+    "result": [
+      {
+        "metric": {},
+        "value": [
+          1797585879.965,
+          "1.2421887434862944"
+        ]
+      }
+    ]
+  }
+}
+
+=== QUERY 2: p95 HTTP LATENCY ===
+{
+  "status": "success",
+  "data": {
+    "resultType": "vector",
+    "result": [
+      {
+        "metric": {},
+        "value": [
+          1797585879.972,
+          "2.122289312721765"
+        ]
+      }
+    ]
+  }
+}
+
+=== QUERY 3: HTTP 5xx RATE ===
+{
+  "status": "success",
+  "data": {
+    "resultType": "vector",
+    "result": [
+      {
+        "metric": {},
+        "value": [
+          1797585879.978,
+          "0"
+        ]
+      }
+    ]
+  }
+}
+
+=== ACTUATOR PROMETHEUS SAMPLE ===
+
+# HELP http_server_requests_seconds  
+# TYPE http_server_requests_seconds histogram
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.001"} 0
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.001048576"} 0
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.001398101"} 0
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.001747626"} 0
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.002097151"} 0
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.002446676"} 0
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.002796201"} 0
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.003145726"} 0
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.003495251"} 0
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.003844776"} 0
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.004194304"} 0
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.005592405"} 0
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.006990506"} 0
+
