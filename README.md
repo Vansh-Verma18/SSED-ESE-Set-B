@@ -231,7 +231,7 @@ Invoke-RestMethod "http://127.0.0.1:9090/api/v1/query?query=histogram_quantile(0
 ## 8. Evidence, Screenshots & Completed Task Checklist
 
 - **Evidence logs**: [evidence/q1-kubernetes-verification.txt](evidence/q1-kubernetes-verification.txt), [evidence/q2-prometheus-verification.txt](evidence/q2-prometheus-verification.txt), [evidence/q2-grafana-alert-verification.txt](evidence/q2-grafana-alert-verification.txt)
-- **Screenshots**: `screenshots/01-frontend-demo-order.png` through `screenshots/11-grafana-alert-detail-firing.png`
+- **Screenshots**: `screenshots/01-frontend-demo-order.png` through `screenshots/13-actuator-prometheus-metrics.png`
 
 ### Completed Task Checklist
 - [x] Forked starter repository, configured SSH, `origin`/`upstream`, and `my-labs` branch
